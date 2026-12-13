@@ -4,7 +4,7 @@ pipeline {
     tools {
         maven 'maven 3.9.12' // Jenkins Tools에 등록한 이름과 정확히 일치해야 함
     }
-    
+
     environment {
         // 배포에 필요한 변수 설정
         DOCKER_IMAGE = "demo-app"                   // 도커 이미지 이름
@@ -20,8 +20,22 @@ pipeline {
     stages {
         stage('Git checkout') {
             steps {
-                //Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
-                checkout scm
+                // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
+                checkout scm    
+            }
+
+            stage('Maven Build') {
+                steps {
+                    // 테스트는 건너뛰고 Maven 빌드
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+
+            stage('Prepare Jar') {
+                steps {
+                    // 빌드 결과물을 app.jar라는 고정 이름으로 복사
+                    sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
+                }
             }
         }
     }
