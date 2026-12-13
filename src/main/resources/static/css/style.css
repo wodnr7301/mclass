@@ -1,0 +1,126 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #edf3ff, #f6fafb);
+    color: #172840;
+    font: 1rem/1.6 system-ui, "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+}
+
+main {
+    width: min(100%, 48rem);
+    padding: clamp(1.25rem, 6vw, 3.5rem);
+    background: white;
+    border: 1px solid #dde6f1;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 60px #213d6812;
+}
+
+header, .status {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: #51627a;
+    font-size: .9rem;
+}
+
+.status {
+    padding: .35rem .85rem;
+    border-radius: 2rem;
+    background: #dcfce9;
+    color: #11653c;
+    font-weight: 700;
+}
+
+.status::before {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    background: #139956;
+    border-radius: 50%;
+}
+
+strong {
+    margin-left: .25rem;
+    font: bold 1.15rem monospace;
+    color: #172840;
+}
+
+h1 {
+    margin: 2rem 0 .65rem;
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    line-height: 1.3;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+h2 {
+    margin: 0;
+    color: #2757bd;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+p {
+    margin: .75rem 0 2rem;
+    color: #51627a;
+}
+
+ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    padding: 1.25rem 0;
+    background: #f3f7fd;
+    border-radius: 1rem;
+    list-style: none;
+}
+
+li {
+    position: relative;
+    text-align: center;
+    font-weight: 700;
+}
+
+small {
+    display: block;
+    color: #51627a;
+    font-weight: 400;
+}
+
+li + li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: .45rem;
+    height: .45rem;
+    border: solid #7890b5;
+    border-width: 2px 2px 0 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (max-width: 38rem) {
+    ol {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    li + li::before {
+        top: -.75rem;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(135deg);
+    }
+}

@@ -1,14 +1,26 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spring Boot 테스트 페이지</title>
+    <title>목진화 강사님의 Jenkins 수업</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Spring Boot 정적 파일 서빙 성공</h1>
-    <p>이 페이지는 src/main/resources/static/index.html 파일입니다.</p>
-    <p>v1 - 최초 배포</p>
-    <p>v2 - 코드 수정</p>
+    <main>
+        <header>
+            <span class="status">배포 성공</span>
+            <span>배포 버전 <strong>v3</strong></span>
+        </header>
+        <h1>목진화 강사님의 Jenkins 수업</h1>
+        <h2>Spring Boot &amp; Jenkins CI/CD 실습</h2>
+        <p>Jenkins, GitHub, Docker, AWS EC2를 활용한 자동 배포 실습 페이지</p>
+        <ol aria-label="자동 배포 순서">
+            <li>GitHub<small>코드 푸시</small></li>
+            <li>Jenkins<small>자동 빌드</small></li>
+            <li>Docker<small>이미지 생성</small></li>
+            <li>AWS EC2<small>서비스 배포</small></li>
+        </ol>
+    </main>
 </body>
 </html>
