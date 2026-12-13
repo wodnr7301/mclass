@@ -15,6 +15,7 @@ pipeline {
         REMOTE_USER = "ec2-user"                    // 스프링 서버 사용자 이름
         REMOTE_HOST = "32.237.72.216"               // 스프링 서버 ip 주소
         REMOTE_DIR = "/home/ec2-user/deploy"        // 원격 서버 배포 경로
+        SSH_CREDENTIALS_ID = "15c7553a-90a0-4b5c-8eb3-220bb69b2f1f" // Jenkins credential ID
     }
 
     stages {
@@ -36,6 +37,18 @@ pipeline {
             steps {
                 // 빌드 결과물을 app.jar라는 고정 이름으로 복사
                 sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
+            }
+        }
+
+        stage('Copy to Remote Server') {
+            steps {
+                // SSH 키를 메모리에 올린 상태로 원격 명령 실행
+                sshagent (credentials: [env.SSH_CREDENTIALS_ID]) {
+                    // 배포 디렉토리 생성
+                    sh "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${REMOTE_USER}@${REMOTE_HOST} \"mkdir -p ${REMOTE_DIR}\""
+                    // jar과 Dockerfile을 원격 서버로 복사
+                    sh "scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${JAR_FILE_NAME} Dockerfile ${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/"
+                }
             }
         }
     }
