@@ -16,6 +16,8 @@ pipeline {
         REMOTE_HOST = "32.237.72.216"               // 스프링 서버 ip 주소
         REMOTE_DIR = "/home/ec2-user/deploy"        // 원격 서버 배포 경로
         SSH_CREDENTIALS_ID = "15c7553a-90a0-4b5c-8eb3-220bb69b2f1f" // Jenkins credential ID
+
+        SECRET_FILE_ID = "517fb141-e460-4ce5-a9aa-5d44f78770f4" // 암호 등 중요정보
     }
 
     stages {
@@ -37,6 +39,22 @@ pipeline {
             steps {
                 // 빌드 결과물을 app.jar라는 고정 이름으로 복사
                 sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
+            }
+        }
+
+        stage('Inject Spring Config (Secret File)') {
+            steps {
+                withCredentials([
+                    file(
+                        credentialsId: env.SECRET_FILE_ID,
+                        variable: 'SPRING_CONFIG_FILE'
+                    )
+                ]) {
+                    sh """
+                        echo "[INFO] Using secret file: \$SPRING_CONFIG_FILE"
+                        install -m 600 \$SPRING_CONFIG_FILE ./application-prod.properties
+                    """
+                }
             }
         }
 
