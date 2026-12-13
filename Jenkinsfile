@@ -7,7 +7,14 @@ pipeline {
 
     evironment {
         // 배포에 필요한 변수 설정
+        DOCKER_IMAGE = "demo-app"                   // 도커 이미지 이름
+        CONTAINER_NAME = "springboot-container"     // 도커 컨테이너 이름
+        JAR_FILE_NAME = "app.jar"                   // 도커 이미지에 복사할 jar 파일 이름
+        PORT = "8081"                               // 컨테이너와 연결할 포트
 
+        REMOTE_USER = "ec2-user"                    // 스프링 서버 사용자 이름
+        REMOTE HOST = "32.237.72.216"               // 스프링 서버 ip 주소
+        REMOTE_DIR = "/home/ec2-user/deploy"        // 원격 서버 배포 경로
     }
 
     stages {
